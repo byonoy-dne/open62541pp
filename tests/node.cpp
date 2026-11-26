@@ -477,7 +477,7 @@ TEMPLATE_TEST_CASE("Node", "", Server, Client, Async<Client>) {
     }
 #endif
 
-#if UAPP_OPEN62541_VER_GE(1, 1)
+#if UAPP_OPEN62541_VER_GE(1, 1) && UAPP_HAS_TYPEDESCRIPTION
     SECTION("readDataTypeDefinition") {
         Node node{connection, DataTypeId::BuildInfo};
         if constexpr (isAsync<TestType>) {

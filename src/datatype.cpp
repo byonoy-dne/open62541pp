@@ -11,9 +11,11 @@ namespace opcua {
 
 namespace detail {
 
-void clear(UA_DataTypeMember& native) noexcept {
+void clear([[maybe_unused]] UA_DataTypeMember& native) noexcept {
+#if UAPP_HAS_TYPEDESCRIPTION
     detail::clear(native.memberName);
     native.memberName = nullptr;
+#endif
 }
 
 static void clearMembers(UA_DataType& native) noexcept {
