@@ -52,7 +52,7 @@ static void logException(
 }
 
 template <typename F, typename ReturnType = std::invoke_result_t<F>>
-static auto invokeAccessCallback(
+static ReturnType invokeAccessCallback(
     UA_Server* server, std::string_view callbackName, ReturnType returnOnException, F&& fn
 ) noexcept {
     try {
